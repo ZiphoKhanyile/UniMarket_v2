@@ -280,4 +280,5 @@ The Supabase backend scales automatically with usage. The Express API can be con
 
 **GitHub Repository:** [ZiphoKhanyile/UniMarket_v2](https://github.com/ZiphoKhanyile/UniMarket_v2)  
 **Lecturer collaborator:** [@xpiyose](https://github.com/xpiyose)  
+project link (hosted) : https://unimarket-frontend.onrender.com/
 **Due Date:** 26 June 2026
