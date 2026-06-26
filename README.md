@@ -12,13 +12,12 @@
 4. [Technologies Used](#4-technologies-used)
 5. [Features](#5-features)
 6. [Learning Units Covered](#6-learning-units-covered)
-7. [Getting Started](#7-getting-started)
-8. [API Endpoints](#8-api-endpoints)
-9. [Database Schema](#9-database-schema)
-10. [Security](#10-security)
-11. [Entrepreneurship & Reflection](#11-entrepreneurship--reflection)
-12. [Group Members](#12-group-members)
-13. [Submission Details](#13-submission-details)
+7. [API Endpoints](#8-api-endpoints)
+8. [Database Schema](#9-database-schema)
+9. [Security](#10-security)
+10. [Entrepreneurship & Reflection](#11-entrepreneurship--reflection)
+11. [Group Members](#12-group-members)
+12. [Submission Details](#13-submission-details)
 
 ---
 
@@ -142,17 +141,7 @@ UniMarket_v2/
 
 ---
 
-## 7. Live Demo
-
-
-| Component  | URL |
-|------------|-----|
-| Frontend   | _deployed link here_ |
-
-
----
-
-## 8. API Endpoints
+## 7. API Endpoints
 
 All endpoints are prefixed with `/api`.
 
@@ -198,7 +187,7 @@ All endpoints are prefixed with `/api`.
 
 ---
 
-## 9. Database Schema
+## 8. Database Schema
 
 The database consists of 7 tables:
 
@@ -214,7 +203,7 @@ The database consists of 7 tables:
 
 ---
 
-## 10. Security
+## 9. Security
 
 The following security measures are implemented:
 
@@ -229,7 +218,7 @@ The following security measures are implemented:
 
 ---
 
-## 11. Entrepreneurship & Reflection
+## 10. Entrepreneurship & Reflection
 
 ### Challenges Encountered
 
@@ -258,7 +247,7 @@ The Supabase backend scales automatically with usage. The Express API can be con
 
 ---
 
-## 12. Group Members
+## 11. Group Members
 
 | Surname and Initials | Student Number |
 |----------------------|----------------|
@@ -276,7 +265,7 @@ The Supabase backend scales automatically with usage. The Express API can be con
 
 ---
 
-## 13. Submission Details
+## 12. Submission Details
 
 **GitHub Repository:** [ZiphoKhanyile/UniMarket_v2](https://github.com/ZiphoKhanyile/UniMarket_v2)  
 **Lecturer collaborator:** [@xpiyose](https://github.com/xpiyose)  
