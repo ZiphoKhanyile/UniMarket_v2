@@ -1,6 +1,37 @@
-# UniMarket 
+<div align="center">
+<img src="docs/banner.svg" alt="UniMarket — student-only campus marketplace. Node, Express, Supabase, face-api.js." width="100%">
+</div>
+
+# UniMarket
 
 > A full-stack campus marketplace web application built for Mangosuthu University of Technology (MUT) students to buy and sell items safely within the university community.
+
+---
+
+## Quick start
+
+**Live demo:** https://unimarket-frontend.onrender.com/
+
+Run it locally (Node 18+ and a Supabase project):
+
+```bash
+git clone https://github.com/ZiphoKhanyile/UniMarket_v2.git
+cd UniMarket_v2/backend
+npm install
+cp .env.example .env     # fill in the values below
+npm run dev              # API on http://localhost:3000/api
+```
+
+| Variable | Purpose |
+| :-- | :-- |
+| `SUPABASE_URL` | Your Supabase project URL |
+| `SUPABASE_SERVICE_KEY` | Service-role key. **Server only**, never in the frontend |
+| `JWT_SECRET` | Long random string used to sign session tokens |
+| `PORT` | API port (defaults to 3000) |
+| `CLIENT_ORIGIN` | Frontend origin allowed by CORS (for example your Live Server URL) |
+
+Then serve the `frontend/` folder with a static server (VS Code **Live Server** works) and open `login.html`.
+
 
 ---
 
@@ -12,12 +43,12 @@
 4. [Technologies Used](#4-technologies-used)
 5. [Features](#5-features)
 6. [Learning Units Covered](#6-learning-units-covered)
-7. [API Endpoints](#8-api-endpoints)
-8. [Database Schema](#9-database-schema)
-9. [Security](#10-security)
-10. [Entrepreneurship & Reflection](#11-entrepreneurship--reflection)
-11. [Group Members](#12-group-members)
-12. [Submission Details](#13-submission-details)
+7. [API Endpoints](#7-api-endpoints)
+8. [Database Schema](#8-database-schema)
+9. [Security](#9-security)
+10. [Entrepreneurship & Reflection](#10-entrepreneurship--reflection)
+11. [Group Members](#11-group-members)
+12. [Submission Details](#12-submission-details)
 
 ---
 
