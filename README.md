@@ -282,11 +282,8 @@ The Supabase backend scales automatically with usage. The Express API can be con
 
 | Surname and Initials | Student Number |
 |----------------------|----------------|
-| AN. Khomo            | 22407383       |
-| KA. Manzini          | 22416153       |
 | ZT. Khanyile         | 22320153       |
-| N. Masinga           | 22426770       |
-| J. Macuacua          | 22329264       |
+
 
 **Subject:** Internet Programming 2 (ITNP300/ITPR300)  
 **Department:** Information and Communication Technology (ICT)  
