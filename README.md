@@ -1,124 +1,108 @@
 <div align="center">
-  <img src="docs/logo.svg" alt="UniMarket v2 Logo" width="96" />
-  <h1>UniMarket v2</h1>
-  <p>
-    <strong>A closed peer-to-peer campus marketplace for MUT students with OCR student-card verification, live face matching, and atomic PostgreSQL checkout.</strong>
-  </p>
+<img src="docs/banner.svg" alt="UniMarket, the student-only campus marketplace. React, Vite, Supabase, Bootstrap." width="100%">
 
-  <p>
-    <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
-    <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
-    <img src="https://img.shields.io/badge/Supabase-PostgreSQL%20%26%20RPC-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
-    <img src="https://img.shields.io/badge/Biometrics-Tesseract%20%2B%20face--api-1DB954?style=for-the-badge" alt="OCR & Face Verification" />
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" /></a>
-  </p>
+**[Live demo](#live-demo)** &nbsp;·&nbsp; **[Portfolio case study](https://zipho-portfolio.netlify.app)** &nbsp;·&nbsp; **[Demo video](#demo-video)**
 
-  <p>
-    <a href="https://unimarket-frontend.onrender.com">Live Demo</a> •
-    <a href="#-screenshots">Screenshots</a> •
-    <a href="#-features">Features</a> •
-    <a href="#%EF%B8%8F-architecture--tech-stack">Architecture</a> •
-    <a href="#-getting-started">Getting Started</a>
-  </p>
 </div>
 
----
+**UniMarket** is a peer-to-peer marketplace for students at Mangosuthu University of Technology (MUT). Students list items, book a campus meet-up and pay cash when they meet. It was built as a group academic project.
 
-## What Is UniMarket v2?
+## The problem
 
-**UniMarket v2** is a closed, student-only campus marketplace built for Mangosuthu University of Technology (MUT) students to buy and sell textbooks, electronics, and study supplies safely on campus.
+Students often buy and sell textbooks, electronics and clothing through informal group chats, where it is hard to know who you are dealing with, whether an item is still available, or where to meet.
 
-Before a student can sign in or list an item, they pass a three-step identity gate: **Tesseract.js OCR** extraction from their physical student card, fuzzy-match validation against their institutional details (`@live.mut.ac.za`), and **live webcam face comparison** against the card photo—followed by admin verification. Checkout runs inside an atomic PostgreSQL RPC (`place_order`) to prevent double-bookings and race conditions on campus meetup slots.
+## The solution
 
----
+UniMarket keeps trading **inside the campus community**. Sign-up asks for an MUT email address, every order books a meet-up slot at a set campus spot, and an admin can moderate listings, complaints and users.
 
-## 📱 Screenshots
+## Live demo
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/01-login-faceid.png" alt="UniMarket Dual-Path Password and Face ID Login" width="100%" /><br />
-      <sub><strong>Dual-Path Authentication</strong> — Standard Supabase password login &amp; Face ID biometric tab</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/02-register-identity-gate.png" alt="UniMarket Student Identity Verification Gate" width="100%" /><br />
-      <sub><strong>Student Identity Gate</strong> — Institutional email, student card OCR &amp; face verification</sub>
-    </td>
-  </tr>
-</table>
+**Link:** _add your deployed link here_
 
----
+| Email | Password |
+| :-- | :-- |
+| `demo.viewer@live.mut.ac.za` | `DemoView!2027` |
 
-## ✨ Features
+Choose **Student** on the login page and use **Password** sign-in. This is a shared demo account, so please don't enter personal information.
 
-- **3-Step Identity Gate Registration**: Client-side **Tesseract.js v7** OCR reads student numbers from physical MUT ID cards, pairs with **`@vladmandic/face-api`** live face comparison, and queues accounts for admin approval.
-- **Dual-Path Login**: Supports standard Supabase Auth email/password login alongside biometric Face ID verification (`Student` / `Admin` mode switch).
-- **3-Step Sell Flow & Pre-Moderation**: Guided listing creation with multi-image Supabase Storage upload, campus meetup slot scheduling, and automated policy review.
-- **Atomic Checkout (`place_order` RPC)**: Decrements listing quantities, reserves campus meetup slots, and writes order records in a single PostgreSQL transaction.
-- **Admin Moderation Console**: Student approval queue, listing moderation, complaint resolution, and user status management.
+## Screenshots
 
----
+_Screenshots use demo data._
 
-## 🛠️ Architecture & Tech Stack
+| | |
+| :-: | :-: |
+| ![Login page](docs/screenshots/1_login.png)<br>**Login** | ![Sign-up form](docs/screenshots/2_signup.png)<br>**Sign-up** |
+| ![Product catalogue](docs/screenshots/3_catalogue.png)<br>**Catalogue** | ![Meet-up slot checkout](docs/screenshots/4_buy.png)<br>**Checkout with meet-up slots** |
+| ![Sell an item form](docs/screenshots/5_sell.png)<br>**Sell an item** | ![My activity page](docs/screenshots/6_activity.png)<br>**My activity** |
+| ![Identity verification](docs/screenshots/7_verification.png)<br>**Student verification** | ![Admin dashboard](docs/screenshots/8_admin.png)<br>**Admin dashboard** |
 
-```mermaid
-flowchart LR
-  Student["MUT Student Browser"] --> ReactApp["React 19 + Vite 8 SPA"]
-  ReactApp --> OCR["Tesseract.js OCR + face-api.js"]
-  ReactApp --> SupaAuth["Supabase Auth"]
-  ReactApp --> SupaStorage["Supabase Storage (product-images / student-cards)"]
-  ReactApp --> SupaDB["PostgreSQL + place_order Atomic RPC"]
-```
+<!-- To add a screenshot: save it in docs/screenshots/ and add a cell like
+![Description](docs/screenshots/your-file.png)<br>**Caption** -->
 
-| Layer | Technology |
-| --- | --- |
-| **Frontend** | React 19, Vite 8, React Router DOM v7, Bootstrap 5.3, Tabler Icons |
-| **Identity & Biometrics** | `tesseract.js` v7 (OCR), `@vladmandic/face-api` (face descriptor matching) |
-| **Backend / BaaS** | Supabase (PostgreSQL, Auth, Storage, Transactional RPCs) |
-| **Deployment** | Render Static Site ([`render.yaml`](render.yaml)) |
+## Demo video
 
-### Project Structure
+A short walkthrough video is coming soon.
 
-```text
-UniMarket_v2/
-├── public/images/           # Campus imagery & face-api model weights
-├── src/
-│   ├── components/          # AuthContext, Navbar, ProtectedRoute
-│   ├── pages/               # Login, Signup, Catalog, Sell, Activity, Review, Admin, Settings
-│   ├── styles/              # Page-scoped stylesheets & design tokens
-│   ├── utils/supabaseClient.js
-│   ├── App.jsx
-│   └── main.jsx
-├── docs/screenshots/        # UI screenshots used in README
-├── .env.example             # Supabase & optional PayFast env template
-└── render.yaml              # Render blueprint
-```
+## Features
 
----
+- **Student sign-up** with an MUT email address.
+- **Catalogue with search**, seller ratings and community flagging.
+- **Listings** with images, categories and campus meet-up slots.
+- **Orders** that book a slot and update stock in one database transaction.
+- **Order chat and ratings** between buyer and seller.
+- **Activity page** to manage listings, orders and complaints.
+- **Admin dashboard** for users, listings, complaints and flagged items.
 
-## 🚀 Getting Started
+## Architecture
 
-### Prerequisites
-- **Node.js 18+**
-- A **Supabase** project with tables (`students`, `products`, `product_images`, `meetup_slots`, `orders`, `complaints`, `face_descriptors`, `categories`, `admins`), `place_order` RPC, and `product-images` / `student-cards` buckets.
+<div align="center">
+<img src="docs/architecture.svg" alt="Architecture diagram: the browser runs a React app that talks to Supabase for authentication, a PostgreSQL database with row-level security, and image storage." width="100%">
+</div>
 
-### 1. Clone, Configure & Run
+**How the pieces fit**
+
+- **React and Vite** build a single-page app, with React Router handling the pages.
+- **Supabase** provides authentication, the PostgreSQL database, image storage and Realtime for chat.
+- **Database functions** place orders and record flags, so those checks don't rely on the browser.
+
+### Security
+
+| Concern | Approach |
+| :-- | :-- |
+| Data access | Row-Level Security on the database tables |
+| Passwords | Handled by Supabase Auth |
+| Secrets | Only the public anon key is used in the browser |
+| Double booking | Rows are locked while an order is placed |
+
+**Known limitations:** email addresses are not confirmed at sign-up, signed-in users can read other students' profile details, and Face ID login is not available yet.
+
+## Tech stack
+
+| Layer | Tools |
+| :-- | :-- |
+| Frontend | React 19, Vite, React Router |
+| Styling | Bootstrap 5, CSS |
+| Backend | Supabase: PostgreSQL, Auth, Storage, Realtime |
+| Verification | Tesseract.js, face-api |
+
+## My role
+
+_Describe the parts you built._ This was a group project; the React version is based on [Kevin Asanda Manzini's repository](https://github.com/KevinAsanda/UniMarket_v2).
+
+## Run it locally
+
 ```bash
-git clone https://github.com/KevinAsanda/UniMarket_v2.git
+git clone https://github.com/ZiphoKhanyile/UniMarket_v2
 cd UniMarket_v2
 npm install
-cp .env.example .env.local
-```
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local`, then run:
-```bash
-npm run dev      # http://localhost:5173
-npm run build    # Production static bundle in dist/
+cp .env.example .env.local      # add your Supabase URL and anon key
+npm run dev
 ```
 
-> **Note:** As an academic engineering showcase, client-side Face ID `sessionStorage` fallbacks and client-side AI review routes are documented for educational context and should be moved behind server-side Edge Functions for production hardening.
+In a new Supabase project, run `supabase/unimarket_v2_database.sql` in the SQL Editor and turn **Confirm email** off.
 
----
+## Contact
 
-## 📄 License
+Email [Khanyilezipho1@gmail.com](mailto:Khanyilezipho1@gmail.com).
 
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
+<div align="center"><sub>Maintained by <a href="https://github.com/ZiphoKhanyile">Zipho Khanyile</a> · Durban, South Africa</sub></div>
